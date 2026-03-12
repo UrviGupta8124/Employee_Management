@@ -1,0 +1,28 @@
+const express = require("express");
+const dotenv = require("dotenv");
+const connectDB = require("./config/db");
+const employeeRoutes = require("./routes/employeeRoutes");
+const errorHandler = require("./middleware/errorMiddleware");
+
+dotenv.config();
+connectDB();
+
+const app = express();
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("🚀 Employee Management API is running...");
+});
+app.use("/api", employeeRoutes);
+
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 5000;
+
+const path = require("path");
+
+app.use(express.static(path.join(__dirname,"public")));
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
